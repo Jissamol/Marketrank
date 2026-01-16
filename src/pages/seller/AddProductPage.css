@@ -1,0 +1,450 @@
+/* ===========================
+   ADD PRODUCT PAGE - WITH ANIMATED SHADER BACKGROUND
+   =========================== */
+
+/* Base Container with Canvas Background */
+.add-product-container {
+    width: 100vw;
+    min-height: 100vh;
+    margin: 0;
+    padding: 2.5rem;
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    position: relative;
+    overflow-x: hidden;
+    box-sizing: border-box;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  
+  /* Shader Background Canvas Container */
+  .shader-background {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+    pointer-events: none;
+  }
+  
+  .shader-background canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  
+  /* Dark Overlay for Better Text Readability */
+  .add-product-container::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.3);
+    z-index: 1;
+    pointer-events: none;
+  }
+  
+  /* Content Wrapper */
+  .add-product-wrapper {
+    position: relative;
+    z-index: 10;
+    width: 100%;
+    max-width: 900px;
+    animation: pageLoad 0.8s ease forwards;
+  }
+  
+  @keyframes pageLoad {
+    from {
+      opacity: 0;
+      transform: translateY(30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  /* Header Section */
+  .add-product-header {
+    background: transparent;
+    backdrop-filter: none;
+    border-radius: 24px;
+    padding: 2.5rem;
+    margin-bottom: 2rem;
+    box-shadow: none;
+    border: none;
+    text-align: center;
+    animation: slideDown 0.6s ease;
+  }
+  
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-50px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .add-product-container h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin: 0 0 0.5rem 0;
+    background: linear-gradient(135deg, #a78bfa 0%, #c084fc 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.5px;
+    text-shadow: 0 0 40px rgba(167, 139, 250, 0.5);
+  }
+  
+  .seller-info {
+    color: #e2e8f0;
+    font-size: 1.125rem;
+    margin: 0;
+    font-weight: 500;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  }
+  
+  .seller-info strong {
+    color: #c084fc;
+    font-weight: 700;
+  }
+  
+  /* Form Container */
+  .add-product-form {
+    background: transparent;
+    backdrop-filter: none;
+    border-radius: 24px;
+    padding: 3rem;
+    box-shadow: none;
+    border: none;
+    animation: scaleIn 0.6s ease backwards;
+    animation-delay: 0.2s;
+  }
+  
+  @keyframes scaleIn {
+    from {
+      opacity: 0;
+      transform: scale(0.9) translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1) translateY(0);
+    }
+  }
+  
+  /* Form Grid */
+  .form-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+  }
+  
+  /* Input Groups */
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+  
+  .input-group.full-width {
+    grid-column: 1 / -1;
+  }
+  
+  .input-label {
+    font-size: 0.9375rem;
+    font-weight: 700;
+    color: #f1f5f9;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+  }
+  
+  .input-label svg {
+    color: #c084fc;
+    filter: drop-shadow(0 0 8px rgba(192, 132, 252, 0.6));
+  }
+  
+  .required-star {
+    color: #ef4444;
+    font-size: 1rem;
+  }
+  
+  /* Input Fields */
+  .add-product-form input,
+  .add-product-form textarea,
+  .add-product-form select {
+    width: 100%;
+    padding: 1rem 1.25rem;
+    font-size: 1rem;
+    border: 2px solid rgba(192, 132, 252, 0.3);
+    border-radius: 12px;
+    background: rgba(15, 23, 42, 0.6);
+    color: #f1f5f9;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    box-sizing: border-box;
+    backdrop-filter: blur(10px);
+  }
+  
+  .add-product-form input::placeholder,
+  .add-product-form textarea::placeholder,
+  .add-product-form select::placeholder {
+    color: #94a3b8;
+  }
+  
+  .add-product-form input:focus,
+  .add-product-form textarea:focus,
+  .add-product-form select:focus {
+    outline: none;
+    border-color: #c084fc;
+    box-shadow: 0 0 0 4px rgba(192, 132, 252, 0.2), 0 0 20px rgba(192, 132, 252, 0.3);
+    transform: translateY(-2px);
+    background: rgba(15, 23, 42, 0.8);
+  }
+  
+  .add-product-form textarea {
+    resize: vertical;
+    min-height: 120px;
+    font-family: inherit;
+  }
+  
+  /* Input Icons */
+  .input-wrapper {
+    position: relative;
+  }
+  
+  .input-icon {
+    position: absolute;
+    right: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #c084fc;
+    pointer-events: none;
+    font-weight: 600;
+  }
+  
+  .input-wrapper input {
+    padding-right: 3rem;
+  }
+  
+  /* Error Message */
+  .error {
+    color: #ef4444;
+    font-size: 0.875rem;
+    font-weight: 600;
+    background: rgba(239, 68, 68, 0.1);
+    padding: 0.75rem 1rem;
+    border-radius: 10px;
+    border-left: 4px solid #ef4444;
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    grid-column: 1 / -1;
+    animation: shake 0.4s ease;
+  }
+  
+  @keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    25% { transform: translateX(-10px); }
+    75% { transform: translateX(10px); }
+  }
+  
+  /* Buttons Container */
+  .form-actions {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+  }
+  
+  /* Submit Button */
+  .add-product-form button[type="submit"] {
+    flex: 1;
+    min-width: 200px;
+    padding: 1.125rem 2.5rem;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+  }
+  
+  .add-product-form button[type="submit"]:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 28px rgba(102, 126, 234, 0.6);
+  }
+  
+  .add-product-form button[type="submit"]:active {
+    transform: translateY(0);
+  }
+  
+  /* Dashboard Button */
+  .dashboard-btn {
+    flex: 1;
+    min-width: 200px;
+    padding: 1.125rem 2.5rem;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.8);
+    border-radius: 12px;
+    font-size: 1.0625rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    backdrop-filter: blur(10px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.625rem;
+  }
+  
+  .dashboard-btn:hover {
+    background: rgba(255, 255, 255, 0.3);
+    border-color: white;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(255, 255, 255, 0.3);
+  }
+  
+  .dashboard-btn:active {
+    transform: translateY(0);
+  }
+  
+  /* Success Message */
+  .success-message {
+    background: rgba(16, 185, 129, 0.1);
+    color: #10b981;
+    padding: 1rem 1.5rem;
+    border-radius: 12px;
+    border-left: 4px solid #10b981;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    margin-bottom: 1.5rem;
+    animation: slideIn 0.4s ease;
+  }
+  
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateX(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(0);
+    }
+  }
+  
+  /* Help Text */
+  .help-text {
+    font-size: 0.875rem;
+    color: #cbd5e1;
+    margin-top: 0.375rem;
+    font-weight: 500;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  }
+  
+  /* ===========================
+     RESPONSIVE DESIGN
+     =========================== */
+  
+  @media (max-width: 768px) {
+    .add-product-container {
+      padding: 1.5rem;
+    }
+  
+    .add-product-header {
+      padding: 2rem;
+    }
+  
+    .add-product-container h1 {
+      font-size: 2rem;
+    }
+  
+    .add-product-form {
+      padding: 2rem;
+    }
+  
+    .form-grid {
+      grid-template-columns: 1fr;
+      gap: 1.25rem;
+    }
+  
+    .form-actions {
+      flex-direction: column;
+    }
+  
+    .add-product-form button[type="submit"],
+    .dashboard-btn {
+      width: 100%;
+      min-width: unset;
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .add-product-container {
+      padding: 1rem;
+    }
+  
+    .add-product-header {
+      padding: 1.5rem;
+    }
+  
+    .add-product-container h1 {
+      font-size: 1.75rem;
+    }
+  
+    .seller-info {
+      font-size: 1rem;
+    }
+  
+    .add-product-form {
+      padding: 1.5rem;
+    }
+  
+    .add-product-form input,
+    .add-product-form textarea,
+    .add-product-form select {
+      padding: 0.875rem 1rem;
+    }
+  }
+  
+  /* ===========================
+     ACCESSIBILITY
+     =========================== */
+  
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+  
+  button:focus-visible,
+  input:focus-visible,
+  textarea:focus-visible,
+  select:focus-visible {
+    outline: 3px solid #667eea;
+    outline-offset: 2px;
+  }

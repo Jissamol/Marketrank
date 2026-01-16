@@ -1,0 +1,359 @@
+/* Global reset for proper full-width layout */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+  
+  body {
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+  
+  .entry-page-container {
+    min-height: 100vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    margin: 0;
+    padding: 0;
+    width: 100vw;
+    overflow-x: hidden;
+  }
+  
+  /* Characters Section - Left Side */
+  .characters-section {
+    position: relative;
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    padding: 60px;
+    background: linear-gradient(135deg, #1a1a1a 0%, #000000 100%);
+    overflow: hidden;
+  }
+  
+  /* Add decorative glow effect */
+  .characters-section::before {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 600px;
+    height: 300px;
+    background: radial-gradient(ellipse at center, rgba(102, 126, 234, 0.15) 0%, transparent 70%);
+    pointer-events: none;
+    z-index: 0;
+  }
+  
+  .characters-wrapper {
+    position: relative;
+    width: 550px;
+    height: 400px;
+    margin-bottom: 40px;
+    z-index: 1;
+  }
+  
+  .character {
+    position: absolute;
+    bottom: 0;
+    transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+    filter: drop-shadow(0 10px 30px rgba(0, 0, 0, 0.5));
+  }
+  
+  .character-eyes {
+    position: absolute;
+    display: flex;
+    gap: 32px;
+    transition: all 0.7s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  .character-pupils {
+    position: absolute;
+    display: flex;
+    gap: 32px;
+    transition: all 0.2s ease-out;
+  }
+  
+  .character-mouth {
+    position: absolute;
+    width: 80px;
+    height: 4px;
+    background-color: #2D2D2D;
+    border-radius: 2px;
+    transition: all 0.2s ease-out;
+  }
+  
+  /* Right side - Form container */
+  .entry-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 80px;
+    background: #f8f9fa;
+    min-height: 100vh;
+  }
+  
+  .entry-card {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 450px;
+    width: 100%;
+    animation: slideIn 0.4s ease-out;
+  }
+  
+  @keyframes slideIn {
+    from {
+      opacity: 0;
+      transform: translateY(-20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+  
+  .entry-title {
+    font-size: 2rem;
+    font-weight: 700;
+    text-align: center;
+    margin-bottom: 10px;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  
+  .entry-subtitle {
+    text-align: center;
+    color: #718096;
+    margin-bottom: 30px;
+    font-size: 1rem;
+  }
+  
+  .entry-form {
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+  }
+  
+  .input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  
+  .input-label {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #2d3748;
+    margin-bottom: 4px;
+  }
+  
+  .entry-input {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 1rem;
+    border: 2px solid #e2e8f0;
+    border-radius: 10px;
+    transition: all 0.3s ease;
+    outline: none;
+    background: #f7fafc;
+    color: #2d3748;
+  }
+  
+  .entry-input::placeholder {
+    color: #a0aec0;
+  }
+  
+  .entry-input:focus {
+    border-color: #667eea;
+    background: white;
+    box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+    color: #2d3748;
+  }
+  
+  .entry-input.input-error {
+    border-color: #f56565;
+    background: #fff5f5;
+  }
+  
+  .error-message {
+    color: #f56565;
+    font-size: 0.875rem;
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+  
+  /* Radio buttons styling */
+  .radio-group {
+    display: flex;
+    gap: 20px;
+    margin-top: 8px;
+  }
+  
+  .radio-label {
+    position: relative;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    user-select: none;
+    font-size: 1rem;
+    color: #2d3748;
+    font-weight: 500;
+    padding: 12px 20px;
+    border-radius: 10px;
+    border: 2px solid #e2e8f0;
+    background: #f7fafc;
+    transition: all 0.3s ease;
+    flex: 1;
+    justify-content: center;
+  }
+  
+  .radio-label:hover {
+    border-color: #cbd5e0;
+    background: white;
+  }
+  
+  /* Hide the default radio input */
+  .radio-label input[type="radio"] {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    width: 0;
+    height: 0;
+  }
+  
+  /* Checked state styling */
+  .radio-label:has(input[type="radio"]:checked) {
+    border-color: #667eea;
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+    color: #667eea;
+    font-weight: 600;
+  }
+  
+  /* Custom radio circle */
+  .radio-label span {
+    position: relative;
+    padding-left: 28px;
+  }
+  
+  .radio-label span::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    border: 2px solid #cbd5e0;
+    border-radius: 50%;
+    background-color: white;
+    transition: all 0.3s ease;
+  }
+  
+  .radio-label:has(input[type="radio"]:checked) span::before {
+    border-color: #667eea;
+    background: #667eea;
+  }
+  
+  /* Inner dot for checked state */
+  .radio-label span::after {
+    content: "";
+    position: absolute;
+    left: 5px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: white;
+    opacity: 0;
+    transition: all 0.3s ease;
+  }
+  
+  .radio-label:has(input[type="radio"]:checked) span::after {
+    opacity: 1;
+  }
+  
+  .entry-button {
+    width: 100%;
+    padding: 14px 24px;
+    font-size: 1rem;
+    font-weight: 600;
+    color: white;
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+  }
+  
+  .entry-button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px rgba(102, 126, 234, 0.3);
+  }
+  
+  .entry-button:active {
+    transform: translateY(0);
+  }
+  
+  /* Utility classes for rounded elements */
+  .rounded-full {
+    border-radius: 9999px;
+  }
+  
+  .flex {
+    display: flex;
+  }
+  
+  .items-center {
+    align-items: center;
+  }
+  
+  .justify-center {
+    justify-content: center;
+  }
+  
+  /* Responsive design */
+  @media (max-width: 1024px) {
+    .entry-page-container {
+      grid-template-columns: 1fr;
+    }
+  
+    .characters-section {
+      display: none;
+    }
+  
+    .entry-container {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    }
+  
+    .entry-card {
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+  }
+  
+  @media (max-width: 480px) {
+    .entry-card {
+      padding: 30px 20px;
+    }
+  
+    .entry-title {
+      font-size: 1.75rem;
+    }
+  
+    .radio-group {
+      flex-direction: column;
+      gap: 12px;
+    }
+  
+    .radio-label {
+      justify-content: flex-start;
+    }
+  }
